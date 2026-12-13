@@ -2,7 +2,7 @@
 <rss version="2.0" xmlns:wp="http://wordpress.org/export/1.2/" xmlns:content="http://purl.org/rss/1.0/modules/content/" xmlns:dc="http://purl.org/dc/elements/1.1/"><channel>
 <title>Forex Trade Technology — Next.js source derived</title>
 <link>https://forextrade.pincodeit.com</link>
-<description>13 canonical pages + 3 route parents, architecture-locked FSE export</description>
+<description>13 canonical pages + sitemap + 3 route parents, architecture-locked FSE export</description>
 <wp:wxr_version>1.2</wp:wxr_version>
 <wp:base_site_url>https://forextrade.pincodeit.com</wp:base_site_url>
 <item>
@@ -4070,6 +4070,218 @@
 <!-- /wp:group -->
 </div>
 <!-- /wp:group -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+]]></content:encoded>
+</item>
+<item>
+<title>Sitemap</title>
+<dc:creator>admin</dc:creator>
+<wp:post_id>200</wp:post_id>
+<wp:post_name>sitemap</wp:post_name>
+<wp:post_parent>0</wp:post_parent>
+<wp:post_type>page</wp:post_type>
+<wp:status>publish</wp:status>
+<content:encoded><![CDATA[<!-- wp:group {"tagName":"section","className":"bs-page-header","layout":{"type":"default"}} -->
+<section class="wp-block-group bs-page-header"><!-- wp:ftt/image {"src":"https://images.pexels.com/photos/7688336/pexels-photo-7688336.jpeg?auto=compress&cs=tinysrgb&w=1400","alt":"Customer support and operations","className":"bs-page-bg","loading":"eager"} /-->
+<!-- wp:group {"tagName":"div","className":"bs-page-header-overlay","layout":{"type":"default"}} -->
+<div class="wp-block-group bs-page-header-overlay"></div>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"div","className":"bs-shell bs-page-header-content","layout":{"type":"default"}} -->
+<div class="wp-block-group bs-shell bs-page-header-content"><!-- wp:group {"tagName":"div","className":"bs-breadcrumb","layout":{"type":"default"}} -->
+<div class="wp-block-group bs-breadcrumb"><!-- wp:paragraph {"className":"bs-crumb"} -->
+<p class="bs-crumb">Home</p>
+<!-- /wp:paragraph -->
+<!-- wp:paragraph {"className":"bs-crumb"} -->
+<p class="bs-crumb">Sitemap</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+<!-- wp:paragraph {"className":"bs-hero-kicker"} -->
+<p class="bs-hero-kicker">FOREX TRADE TECHNOLOGY</p>
+<!-- /wp:paragraph -->
+<!-- wp:heading {"level":1,"className":"bs-page-title","anchor":"bs-page-heading"} -->
+<h1 class="bs-page-title" id="bs-page-heading">Sitemap</h1>
+<!-- /wp:heading -->
+<!-- wp:paragraph {"className":"bs-page-subtitle"} -->
+<p class="bs-page-subtitle">All 14 pages of Forex Trade Technology in 3 sections. Type in the box below to find a page quickly.</p>
+<!-- /wp:paragraph -->
+</div>
+<!-- /wp:group -->
+</section>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"section","className":"bs-sitemap","layout":{"type":"default"}} -->
+<section class="wp-block-group bs-sitemap"><!-- wp:group {"tagName":"div","className":"bs-shell","layout":{"type":"default"}} -->
+<div class="wp-block-group bs-shell"><!-- wp:group {"tagName":"div","className":"bs-sm-tools","layout":{"type":"default"}} -->
+<div class="wp-block-group bs-sm-tools"><!-- wp:ftt/container {"tagName":"div","className":"bs-sm-filter"} -->
+<!-- wp:ftt/form-field {"elementType":"input","inputAttrs":{"name":"sitemap-filter","type":"search","label":"Filter pages","placeholder":"Filter pages, e.g. crm, hosting, faq"}} /-->
+
+<!-- /wp:ftt/container -->
+<!-- wp:ftt/inline-text {"text":"","tagName":"span","className":"bs-sm-status"} /-->
+</div>
+<!-- /wp:group -->
+<!-- wp:group {"tagName":"div","className":"bs-sm-grid","layout":{"type":"default"}} -->
+<div class="wp-block-group bs-sm-grid"><!-- wp:ftt/container {"tagName":"div","className":"bs-sm-col"} -->
+<!-- wp:group {"tagName":"div","className":"bs-sm-meta","layout":{"type":"default"}} -->
+<div class="wp-block-group bs-sm-meta"><!-- wp:ftt/inline-text {"text":"01","tagName":"span","className":"bs-sm-index"} /-->
+<!-- wp:ftt/inline-text {"text":"4 pages","tagName":"span"} /-->
+</div>
+<!-- /wp:group -->
+<!-- wp:heading {"level":2} -->
+<h2>Solutions</h2>
+<!-- /wp:heading -->
+<!-- wp:ftt/container {"tagName":"ul","className":"bs-sm-list"} -->
+<!-- wp:ftt/container {"tagName":"li"} -->
+<!-- wp:ftt/link {"url":"/solutions/brokerage-setup"} -->
+<!-- wp:ftt/inline-text {"text":"Brokerage Setup","tagName":"span"} /-->
+<!-- wp:ftt/inline-text {"text":"<code>/solutions/brokerage-setup</code>","tagName":"small"} /-->
+
+<!-- /wp:ftt/link -->
+
+<!-- /wp:ftt/container -->
+<!-- wp:ftt/container {"tagName":"li"} -->
+<!-- wp:ftt/link {"url":"/solutions/mt5-white-label"} -->
+<!-- wp:ftt/inline-text {"text":"MT5 White Label","tagName":"span"} /-->
+<!-- wp:ftt/inline-text {"text":"<code>/solutions/mt5-white-label</code>","tagName":"small"} /-->
+
+<!-- /wp:ftt/link -->
+
+<!-- /wp:ftt/container -->
+<!-- wp:ftt/container {"tagName":"li"} -->
+<!-- wp:ftt/link {"url":"/solutions/forex-broker-hosting"} -->
+<!-- wp:ftt/inline-text {"text":"Trading Server Hosting","tagName":"span"} /-->
+<!-- wp:ftt/inline-text {"text":"<code>/solutions/forex-broker-hosting</code>","tagName":"small"} /-->
+
+<!-- /wp:ftt/link -->
+
+<!-- /wp:ftt/container -->
+<!-- wp:ftt/container {"tagName":"li"} -->
+<!-- wp:ftt/link {"url":"/solutions/forex-liquidity-connectivity"} -->
+<!-- wp:ftt/inline-text {"text":"Liquidity & Connectivity","tagName":"span"} /-->
+<!-- wp:ftt/inline-text {"text":"<code>/solutions/forex-liquidity-connectivity</code>","tagName":"small"} /-->
+
+<!-- /wp:ftt/link -->
+
+<!-- /wp:ftt/container -->
+
+<!-- /wp:ftt/container -->
+
+<!-- /wp:ftt/container -->
+<!-- wp:ftt/container {"tagName":"div","className":"bs-sm-col"} -->
+<!-- wp:group {"tagName":"div","className":"bs-sm-meta","layout":{"type":"default"}} -->
+<div class="wp-block-group bs-sm-meta"><!-- wp:ftt/inline-text {"text":"02","tagName":"span","className":"bs-sm-index"} /-->
+<!-- wp:ftt/inline-text {"text":"4 pages","tagName":"span"} /-->
+</div>
+<!-- /wp:group -->
+<!-- wp:heading {"level":2} -->
+<h2>Products &amp; Technology</h2>
+<!-- /wp:heading -->
+<!-- wp:ftt/container {"tagName":"ul","className":"bs-sm-list"} -->
+<!-- wp:ftt/container {"tagName":"li"} -->
+<!-- wp:ftt/link {"url":"/products/forex-crm"} -->
+<!-- wp:ftt/inline-text {"text":"Forex CRM","tagName":"span"} /-->
+<!-- wp:ftt/inline-text {"text":"<code>/products/forex-crm</code>","tagName":"small"} /-->
+
+<!-- /wp:ftt/link -->
+
+<!-- /wp:ftt/container -->
+<!-- wp:ftt/container {"tagName":"li"} -->
+<!-- wp:ftt/link {"url":"/technology/kyc-aml-integration"} -->
+<!-- wp:ftt/inline-text {"text":"KYC & AML","tagName":"span"} /-->
+<!-- wp:ftt/inline-text {"text":"<code>/technology/kyc-aml-integration</code>","tagName":"small"} /-->
+
+<!-- /wp:ftt/link -->
+
+<!-- /wp:ftt/container -->
+<!-- wp:ftt/container {"tagName":"li"} -->
+<!-- wp:ftt/link {"url":"/products/payment-gateway-integration"} -->
+<!-- wp:ftt/inline-text {"text":"Payment Gateway","tagName":"span"} /-->
+<!-- wp:ftt/inline-text {"text":"<code>/products/payment-gateway-integration</code>","tagName":"small"} /-->
+
+<!-- /wp:ftt/link -->
+
+<!-- /wp:ftt/container -->
+<!-- wp:ftt/container {"tagName":"li"} -->
+<!-- wp:ftt/link {"url":"/products/prop-firm-crm-api"} -->
+<!-- wp:ftt/inline-text {"text":"Prop Firm Technology","tagName":"span"} /-->
+<!-- wp:ftt/inline-text {"text":"<code>/products/prop-firm-crm-api</code>","tagName":"small"} /-->
+
+<!-- /wp:ftt/link -->
+
+<!-- /wp:ftt/container -->
+
+<!-- /wp:ftt/container -->
+
+<!-- /wp:ftt/container -->
+<!-- wp:ftt/container {"tagName":"div","className":"bs-sm-col"} -->
+<!-- wp:group {"tagName":"div","className":"bs-sm-meta","layout":{"type":"default"}} -->
+<div class="wp-block-group bs-sm-meta"><!-- wp:ftt/inline-text {"text":"03","tagName":"span","className":"bs-sm-index"} /-->
+<!-- wp:ftt/inline-text {"text":"6 pages","tagName":"span"} /-->
+</div>
+<!-- /wp:group -->
+<!-- wp:heading {"level":2} -->
+<h2>Company</h2>
+<!-- /wp:heading -->
+<!-- wp:ftt/container {"tagName":"ul","className":"bs-sm-list"} -->
+<!-- wp:ftt/container {"tagName":"li"} -->
+<!-- wp:ftt/link {"url":"/"} -->
+<!-- wp:ftt/inline-text {"text":"Home","tagName":"span"} /-->
+<!-- wp:ftt/inline-text {"text":"<code>/</code>","tagName":"small"} /-->
+
+<!-- /wp:ftt/link -->
+
+<!-- /wp:ftt/container -->
+<!-- wp:ftt/container {"tagName":"li"} -->
+<!-- wp:ftt/link {"url":"/about-us"} -->
+<!-- wp:ftt/inline-text {"text":"About Us","tagName":"span"} /-->
+<!-- wp:ftt/inline-text {"text":"<code>/about-us</code>","tagName":"small"} /-->
+
+<!-- /wp:ftt/link -->
+
+<!-- /wp:ftt/container -->
+<!-- wp:ftt/container {"tagName":"li"} -->
+<!-- wp:ftt/link {"url":"/how-it-works"} -->
+<!-- wp:ftt/inline-text {"text":"How It Works","tagName":"span"} /-->
+<!-- wp:ftt/inline-text {"text":"<code>/how-it-works</code>","tagName":"small"} /-->
+
+<!-- /wp:ftt/link -->
+
+<!-- /wp:ftt/container -->
+<!-- wp:ftt/container {"tagName":"li"} -->
+<!-- wp:ftt/link {"url":"/faq"} -->
+<!-- wp:ftt/inline-text {"text":"FAQ","tagName":"span"} /-->
+<!-- wp:ftt/inline-text {"text":"<code>/faq</code>","tagName":"small"} /-->
+
+<!-- /wp:ftt/link -->
+
+<!-- /wp:ftt/container -->
+<!-- wp:ftt/container {"tagName":"li"} -->
+<!-- wp:ftt/link {"url":"/contact"} -->
+<!-- wp:ftt/inline-text {"text":"Contact","tagName":"span"} /-->
+<!-- wp:ftt/inline-text {"text":"<code>/contact</code>","tagName":"small"} /-->
+
+<!-- /wp:ftt/link -->
+
+<!-- /wp:ftt/container -->
+<!-- wp:ftt/container {"tagName":"li"} -->
+<!-- wp:ftt/link {"url":"/sitemap"} -->
+<!-- wp:ftt/inline-text {"text":"Sitemap","tagName":"span"} /-->
+<!-- wp:ftt/inline-text {"text":"<code>/sitemap</code>","tagName":"small"} /-->
+
+<!-- /wp:ftt/link -->
+
+<!-- /wp:ftt/container -->
+
+<!-- /wp:ftt/container -->
+
+<!-- /wp:ftt/container -->
+</div>
+<!-- /wp:group -->
+<!-- wp:paragraph {"className":"bs-sm-empty"} -->
+<p class="bs-sm-empty">No page matches that filter.</p>
+<!-- /wp:paragraph -->
 </div>
 <!-- /wp:group -->
 </section>
