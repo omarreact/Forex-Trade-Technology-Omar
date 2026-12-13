@@ -168,6 +168,10 @@
           {
             "label": "Contact",
             "href": "/contact"
+          },
+          {
+            "label": "Sitemap",
+            "href": "/sitemap"
           }
         ]
       }

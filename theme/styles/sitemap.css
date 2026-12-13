@@ -1,0 +1,22 @@
+/* HTML sitemap (/sitemap): filter box and numbered group cards. */
+.bs-sitemap{padding-block:var(--bs-section-y)}
+.bs-sm-tools{display:flex;flex-wrap:wrap;align-items:center;gap:14px 18px;margin-bottom:30px}
+.bs-sm-filter{display:flex;align-items:center;gap:11px;flex:1 1 320px;max-width:560px;padding:13px 20px;border:1px solid var(--bs-border);border-radius:99px;background:#fff;color:var(--bs-muted);transition:border-color .25s,box-shadow .25s}
+.bs-sm-filter:focus-within{border-color:#819a24;box-shadow:0 0 0 3px rgba(216,233,162,.6)}
+.bs-sm-filter input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:var(--bs-ink);font-size:14px}
+.bs-sm-status{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;color:var(--bs-muted)}
+.bs-sm-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--bs-card-gap,16px);align-items:start}
+.bs-sm-col{position:relative;padding:26px 26px 20px;border:1px solid var(--bs-border);border-radius:var(--bs-radius);background:var(--bs-stone);transition:box-shadow .25s,transform .25s}
+.bs-sm-col::before{content:"";position:absolute;top:0;left:26px;right:26px;height:3px;border-radius:0 0 3px 3px;background:linear-gradient(90deg,var(--bs-lime-strong),transparent)}
+.bs-sm-col:hover{box-shadow:0 16px 34px rgba(20,22,19,.08);transform:translateY(-2px)}
+.bs-sm-meta{display:flex;justify-content:space-between;align-items:center;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;font-weight:600;color:var(--bs-muted)}
+.bs-sm-index{padding:3px 8px;border-radius:7px;background:var(--bs-ink);color:var(--bs-lime)}
+.bs-sm-col h2{margin:18px 0 12px;font-size:22px}
+.bs-sm-list{list-style:none;margin:0;padding:0}
+.bs-sm-list a{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 12px;margin-inline:-10px;padding:9px 10px;border-radius:10px;transition:background .2s}
+.bs-sm-list a:hover{background:#fff}
+.bs-sm-list span{font-size:14px;font-weight:650}
+.bs-sm-list code{font-size:11px;color:#5d7a12;word-break:break-all}
+.bs-sm-empty{margin-top:18px;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:13px;color:var(--bs-muted)}
+@media(max-width:1000px){.bs-sm-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.bs-sm-grid{grid-template-columns:1fr}.bs-sm-col{padding:22px 20px 16px}}
