@@ -22,7 +22,7 @@ const header={
 } as unknown as PageData;
 
 export const metadata:Metadata={
- title:`Sitemap | ${siteConfig.site.name}`,
+ title:'Sitemap',
  description:`Every page on ${siteConfig.site.name}: MT5 white label, brokerage setup, hosting, liquidity, CRM, KYC, payments, prop firm technology and company pages.`,
  alternates:{canonical:'/sitemap'},
 };
