@@ -278,13 +278,41 @@ def make_pages(pages,theme,src):
         result[p['id']]=html
     return result
 
-def make_wxr(pages,contents,site):
+def sitemap_groups(site):
+    # Same groups as app/sitemap/page.tsx: header menu and the footer Company column.
+    links=[]
+    for item in site['navigation']['primary']:
+        for l in (item.get('children') or [item]):
+            if l.get('href'):links.append(l)
+    company=next((c for c in site['footer']['columns'] if c.get('heading')=='Company'),{'links':[]})
+    return [
+        ('Solutions',[l for l in links if l['href'].startswith('/solutions/')]),
+        ('Products & Technology',[l for l in links if l['href'].startswith('/products/') or l['href'].startswith('/technology/')]),
+        ('Company',[{'label':'Home','href':'/'}]+[l for l in company['links'] if l['href']!='/sitemap']+[{'label':'Sitemap','href':'/sitemap'}]),
+    ]
+
+def make_sitemap(site,images):
+    groups=sitemap_groups(site);total=sum(len(g) for _,g in groups)
+    header={'id':'sitemap','pageTop':{'kicker':'FOREX TRADE TECHNOLOGY','title':'Sitemap','backgroundImageKey':'support',
+        'subtitle':'All '+str(total)+' pages of '+site['site']['name']+' in '+str(len(groups))+' sections. Type in the box below to find a page quickly.',
+        'breadcrumbs':[{'label':'Home','href':'/'},{'label':'Sitemap'}]}}
+    tools=group(wrap_block('ftt/container',selfblock('ftt/form-field',{'elementType':'input','inputAttrs':{'name':'sitemap-filter','type':'search','label':'Filter pages','placeholder':'Filter pages, e.g. crm, hosting, faq'}}),{'tagName':'div','className':'bs-sm-filter'})+
+        selfblock('ftt/inline-text',{'text':'','tagName':'span','className':'bs-sm-status'}),'bs-sm-tools')
+    cards=''
+    for i,(title,pages) in enumerate(groups):
+        meta=group(selfblock('ftt/inline-text',{'text':str(i+1).zfill(2),'tagName':'span','className':'bs-sm-index'})+selfblock('ftt/inline-text',{'text':str(len(pages))+(' page' if len(pages)==1 else ' pages'),'tagName':'span'}),'bs-sm-meta')
+        items=''.join(wrap_block('ftt/container',wrap_block('ftt/link',selfblock('ftt/inline-text',{'text':l['label'],'tagName':'span'})+selfblock('ftt/inline-text',{'text':'<code>'+e(l['href'])+'</code>','tagName':'small'}),{'url':l['href']}),{'tagName':'li'}) for l in pages)
+        cards+=wrap_block('ftt/container',meta+heading(title,2)+wrap_block('ftt/container',items,{'tagName':'ul','className':'bs-sm-list'}),{'tagName':'div','className':'bs-sm-col'})
+    body=group(tools+group(cards,'bs-sm-grid')+paragraph('No page matches that filter.','bs-sm-empty'),'bs-shell')
+    return make_page_header(header,images)+group(body,'bs-sitemap','section')
+
+def make_wxr(pages,contents,site,sitemap=''):
     nswp='http://wordpress.org/export/1.2/';nsc='http://purl.org/rss/1.0/modules/content/';nsdc='http://purl.org/dc/elements/1.1/'
     ET.register_namespace('wp',nswp); ET.register_namespace('content',nsc);ET.register_namespace('dc',nsdc)
     # Explicit CDATA in page body is required; ElementTree alone would escape block comments.
     head=['<?xml version="1.0" encoding="UTF-8"?>','<rss version="2.0" xmlns:wp="'+nswp+'" xmlns:content="'+nsc+'" xmlns:dc="'+nsdc+'"><channel>',
           '<title>Forex Trade Technology — Next.js source derived</title>','<link>'+xml_escape(site['site']['url'])+'</link>',
-          '<description>13 canonical pages + 3 route parents, architecture-locked FSE export</description>',
+          '<description>13 canonical pages + sitemap + 3 route parents, architecture-locked FSE export</description>',
           '<wp:wxr_version>1.2</wp:wxr_version>','<wp:base_site_url>'+xml_escape(site['site']['url'])+'</wp:base_site_url>']
     parentIds={'solutions':3001,'products':3002,'technology':3003}
     posts=[]
@@ -294,6 +322,7 @@ def make_wxr(pages,contents,site):
         parent=parentIds.get(segments[0],0) if len(segments)>1 else 0
         title=p.get('pageTop',{}).get('title') or p.get('hero',{}).get('title') or p['id']
         posts.append((100+i,title,leaf,source,parent,contents[p['id']]))
+    if sitemap:posts.append((200,'Sitemap','sitemap','sitemap',0,sitemap))
     for pid,title,slug,source,parent,content in posts:
         safe_cdata=content.replace(']]>',']]]]><![CDATA[>')
         head+=['<item>','<title>'+xml_escape(title)+'</title>','<dc:creator>admin</dc:creator>',
@@ -407,6 +436,7 @@ ENHANCE_JS=r'''document.addEventListener('DOMContentLoaded',function(){
  if(toggle&&nav){toggle.setAttribute('role','button');toggle.setAttribute('tabindex','0');toggle.setAttribute('aria-label','Toggle navigation');toggle.setAttribute('aria-expanded','false');const open=()=>{nav.classList.toggle('is-open');toggle.setAttribute('aria-expanded',String(nav.classList.contains('is-open')))};toggle.addEventListener('click',open);toggle.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}})}
  document.querySelectorAll('.bs-home-slider').forEach(slider=>{let i=0;const slides=[...slider.querySelectorAll('.bs-slide')],dots=[...slider.querySelectorAll('.bs-slide-dots span')];if(!slides.length)return;const set=n=>{i=(n+slides.length)%slides.length;slides.forEach((s,j)=>{s.classList.toggle('is-active',i===j);s.setAttribute('aria-hidden',String(i!==j))});dots.forEach((d,j)=>d.classList.toggle('is-active',i===j))};set(0);if(slides.length>1&&!window.matchMedia('(prefers-reduced-motion: reduce)').matches){let t=setInterval(()=>set(i+1),6000);slider.addEventListener('mouseenter',()=>clearInterval(t));slider.addEventListener('mouseleave',()=>{clearInterval(t);t=setInterval(()=>set(i+1),6000)})}});
  document.querySelectorAll('.ftt-menu-submenu').forEach(item=>{item.querySelector(':scope>a')?.addEventListener('click',e=>{if(window.innerWidth<950){e.preventDefault();item.classList.toggle('is-open')}})});
+ document.querySelectorAll('.bs-sitemap').forEach(map=>{const input=map.querySelector('.bs-sm-filter input');if(!input)return;const status=map.querySelector('.bs-sm-status'),empty=map.querySelector('.bs-sm-empty'),cols=[...map.querySelectorAll('.bs-sm-col')],total=map.querySelectorAll('.bs-sm-list li').length;if(status){status.setAttribute('role','status');status.setAttribute('aria-live','polite')}if(empty)empty.hidden=true;input.setAttribute('aria-label','Filter pages');input.setAttribute('autocomplete','off');input.addEventListener('input',()=>{const q=input.value.trim().toLowerCase();let shown=0;cols.forEach(col=>{let n=0;col.querySelectorAll('li').forEach(li=>{const ok=!q||li.textContent.toLowerCase().includes(q);li.hidden=!ok;if(ok){n++;shown++}});col.hidden=!n});if(status)status.textContent=q?shown+' of '+total+' pages':'';if(empty)empty.hidden=!!shown||!q})});
  document.querySelectorAll('form[data-ftt-contact]').forEach(form=>form.addEventListener('submit',async event=>{
    event.preventDefault();let status=form.querySelector('[role=status]');if(!status){status=document.createElement('p');status.setAttribute('role','status');status.className='bs-form-status';form.appendChild(status)}
    const button=form.querySelector('button[type=submit]');if(button)button.disabled=true;status.textContent='Sending…';
@@ -509,8 +539,8 @@ def main():
         raise ValueError('Refusing to write outside locked GitHub WordPress theme or root website.xml')
     files,order=filemap(src,site,theme,pages,args.strict_assets)
     contents=make_pages(pages,theme,src)
-    wxr=make_wxr(pages,contents,site)
-    if len(ET.fromstring(wxr).findall('./channel/item'))!=16:raise AssertionError('Expected 13 source pages + 3 parents')
+    wxr=make_wxr(pages,contents,site,make_sitemap(site,theme['assets']['images']))
+    if len(ET.fromstring(wxr).findall('./channel/item'))!=17:raise AssertionError('Expected 13 source pages + sitemap + 3 parents')
     if dest.exists():shutil.rmtree(dest)
     for directory in DIRS:(dest/directory).mkdir(parents=True,exist_ok=True)
     for name,value in files.items():
@@ -522,7 +552,7 @@ def main():
     wxr_path.write_text(wxr,encoding='utf-8')
     ET.parse(wxr_path)
     print('Synchronized theme files:',len(actual),'at',dest)
-    print('Updated WordPress WXR:',wxr_path,'records: 16')
+    print('Updated WordPress WXR:',wxr_path,'records: 17')
     print('Next.js CSS modules:',len(order))
 
 if __name__=='__main__':main()

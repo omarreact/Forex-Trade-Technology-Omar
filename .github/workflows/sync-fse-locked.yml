@@ -50,7 +50,7 @@ jobs:
         run: python -m pip install Pillow==11.3.0
       - name: Generate reference-architecture FSE theme and native WordPress WXR
         run: python scripts/build-fse-locked.py --repo . --theme-dir wordpress/forex-trade-technology --wxr-path website.xml --strict-assets
-      - name: Verify exact 31-file theme, animated images, 11 blocks and 16 WXR page records
+      - name: Verify exact 31-file theme, animated images, 11 blocks and 17 WXR page records
         run: |
           python - <<'PY'
           import runpy, pathlib, xml.etree.ElementTree as ET
@@ -66,13 +66,13 @@ jobs:
                   assert img.n_frames >= 2, f'{filename} is not animated'
           xml=ET.parse('website.xml').getroot()
           assert xml.tag=='rss'
-          assert len(xml.findall('./channel/item'))==16
+          assert len(xml.findall('./channel/item'))==17
           php=(p/'functions.php').read_text()
           assert "register_block_type('ftt/'.$name" in php
           assert "register_rest_route('ftt/v1','/contact'" in php and 'wp_mail(' in php
           assert 'ftt-brand-image' in (p/'parts/header.html').read_text()
           assert 'ftt-footer-image' in (p/'parts/footer.html').read_text()
-          print('PASS: exactly 31 paths, 11 blocks, three animated GIFs, builtin contact handler, 16 WXR items')
+          print('PASS: exactly 31 paths, 11 blocks, three animated GIFs, builtin contact handler, 17 WXR items')
           PY
       - name: Validate generated PHP and Gutenberg JavaScript
         run: |
