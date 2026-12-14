@@ -1,0 +1,26 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "forex-trade-technology/element",
+	"title": "Element",
+	"category": "design",
+	"icon": "editor-code",
+	"description": "One HTML element of the site (a heading, paragraph, link, image, box…). It is printed on the site exactly as written: tag, classes and attributes.",
+	"keywords": [ "html", "div", "text", "element" ],
+	"textdomain": "forex-trade-technology",
+	"attributes": {
+		"tag": { "type": "string", "default": "p" },
+		"kind": { "type": "string", "default": "text", "enum": [ "text", "box", "raw", "void" ] },
+		"attrs": { "type": "object", "default": {} },
+		"html": { "type": "string", "default": "" },
+		"ws": { "type": "string", "default": "" },
+		"end": { "type": "string", "default": "" }
+	},
+	"supports": {
+		"html": false,
+		"className": false,
+		"customClassName": false,
+		"reusable": false
+	},
+	"editorScript": "file:./index.js"
+}

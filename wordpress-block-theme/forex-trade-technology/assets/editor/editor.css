@@ -1,0 +1,4 @@
+/* Block editor only (never loaded on the site): the CSS variables the site sets on <body>, and the
+   home page slides one under the other so each can be edited. */
+.editor-styles-wrapper { --bs-ink:#161816; --bs-dark:#141613; --bs-deep:#101210; --bs-lime:#d8e9a2; --bs-lime-strong:#c3d982; --bs-stone:#f4f5f0; --bs-white:#fff; --bs-muted:#767970; --bs-border:#dedfd8; --bs-radius:22px; --bs-shell:min(1210px, calc(100% - 88px)); --bs-inner-header-h:240px; --bs-section-y:clamp(48px, 5.5vw, 72px); --bs-card-gap:16px; --ftt-cta-bg:#e8f1d8; --ftt-cta-ink:#172118; --ftt-cta-muted:#45543f; --ftt-cta-accent:#63842f; --ftt-cta-button:#1b281c; --ftt-footer-bg:#10130f; }
+.editor-styles-wrapper .bs-slide { position: relative !important; opacity: 1 !important; visibility: visible !important; }

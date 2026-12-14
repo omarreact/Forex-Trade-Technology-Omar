@@ -1,0 +1,16 @@
+/*
+Theme Name: Forex Trade Technology
+Theme URI: https://forex-trade-technology-omar.vercel.app/
+Author: Forex Trade Technology
+Description: Block theme for the Forex Trade Technology Next.js site that looks exactly like it: it uses the stylesheets Next.js builds from the site, its images and the HTML markup Next.js renders, and adds no CSS of its own. What React does in the browser is done by assets/js/site.js. Every element of the pages, the header and the footer is its own block that you can select and edit in WordPress. Includes a one-click importer for all 14 pages.
+Version: 1.0.0
+Requires at least: 6.6
+Tested up to: 7.1
+Requires PHP: 7.4
+License: GNU General Public License v2 or later
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
+Text Domain: forex-trade-technology
+Tags: full-site-editing, block-patterns, one-column, custom-colors
+*/
+
+/* This theme intentionally has no CSS: the design comes from the HTML site's own classes and stylesheets. */
