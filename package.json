@@ -6,6 +6,8 @@
     "node": ">=20.9.0"
   },
   "scripts": {
+    "predev": "node scripts/materialize-brand-assets.mjs",
+    "prebuild": "node scripts/materialize-brand-assets.mjs",
     "dev": "next dev",
     "build": "npm run validate:data && next build",
     "start": "next start",
