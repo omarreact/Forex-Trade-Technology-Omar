@@ -23,6 +23,8 @@
 @media(max-width:440px){.bs-contact-direct-links a{width:100%}}
 @media(prefers-reduced-motion:reduce){.bs-contact-direct-links a{transition:none}}
 
+/* FTT WebP wordmark: dark brand plate keeps white lettering legible in the light header. */
+.bs-brand{display:flex;align-items:center;background:#10130f;padding:5px 8px;border-radius:8px;line-height:0}
 /* FTT uploaded art, responsive placement with preserved aspect ratios. */
 .ftt-brand-image{display:block;width:clamp(142px,15vw,190px);max-width:100%;height:auto;object-fit:contain;flex-shrink:0}
 .ftt-footer-image{display:block;width:min(100%,320px);height:auto;object-fit:contain}
