@@ -32,3 +32,14 @@
 .bs-header-inner{flex-wrap:nowrap}
 @media(max-width:950px){.ftt-brand-image{width:clamp(142px,22vw,180px)}}
 @media(max-width:580px){.ftt-brand-image{width:clamp(132px,40vw,162px)}.ftt-footer-image{width:min(100%,290px)}.bs-header-inner{gap:8px}}
+
+/* Dark header so the transparent FTT logo (light lettering) shows without a box. */
+.bs-site-header{background:#10130f;border-bottom:1px solid rgba(255,255,255,.08)}
+.bs-site-header .bs-brand{background:transparent;padding:0;border-radius:0}
+.bs-site-header .ftt-brand-image{width:clamp(190px,18vw,230px)}
+@media(min-width:831px){.bs-site-header .bs-nav-link{color:#e8efe6}
+.bs-site-header .bs-nav-link.active{color:#cfe98a}}
+.bs-site-header .bs-social-link{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);color:#b8f0dc}
+.bs-site-header .bs-mobile-menu-toggle{color:#fff}
+@media(max-width:950px){.bs-site-header .ftt-brand-image{width:clamp(150px,26vw,190px)}}
+@media(max-width:580px){.bs-site-header .ftt-brand-image{width:clamp(140px,42vw,170px)}}
