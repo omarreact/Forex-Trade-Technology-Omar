@@ -2784,6 +2784,11 @@ h1,h2,h3,h4,h5,h6 { font-family: var(--bs-font-display); font-weight: 600; }
 @media(max-width:580px){.ftt-brand-image{width:clamp(132px,40vw,162px)}.ftt-footer-image{width:min(100%,290px)}.bs-header-inner{gap:8px}}
 
 /* Dark header so the transparent FTT logo (light lettering) shows without a box. */
+
+/* Responsive fixes: visible mobile menu button, no nav wrapping or overflow on tablets. */
+.bs-site-header .bs-mobile-menu-toggle{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);color:#fff}
+.bs-site-header .bs-nav-link,.bs-site-header .bs-nav-cta{white-space:nowrap}
+@media(min-width:831px) and (max-width:1100px){.bs-site-header .bs-header-inner{gap:14px}.bs-site-header .bs-inline-nav{gap:10px}.bs-site-header .bs-nav-link{font-size:13px}.bs-site-header .bs-nav-cta{padding:12px 16px}.bs-site-header .ftt-brand-image{width:150px}.bs-site-header .bs-header-actions{gap:6px}.bs-site-header .bs-social-links{gap:6px}.bs-site-header .bs-social-link{width:34px;height:34px}}
 .bs-site-header{background:#10130f;border-bottom:1px solid rgba(255,255,255,.08)}
 .bs-site-header .bs-brand{background:transparent;padding:0;border-radius:0}
 .bs-site-header .ftt-brand-image{width:clamp(190px,18vw,230px)}
