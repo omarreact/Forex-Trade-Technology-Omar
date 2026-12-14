@@ -451,15 +451,13 @@ ENHANCE_JS=r'''document.addEventListener('DOMContentLoaded',function(){
 def filemap(src,site,theme,pages,strict_assets=False):
     css,order=compile_css(src)
     # Inject source logo assets as CSS data; preserve frozen 31-file theme manifest.
-    nav_logo=src/'public/FTT-logo.jpeg'
-    footer_logo=src/'public/FTT-footer-transparent.png'
-    if not nav_logo.is_file() or not footer_logo.is_file():
-        raise FileNotFoundError('Both uploaded FTT logos must exist under public/')
-    nav64=base64.b64encode(nav_logo.read_bytes()).decode('ascii')
-    footer64=base64.b64encode(footer_logo.read_bytes()).decode('ascii')
-    css+='\n/* FTT logos embedded with immutable ZIP paths */\n'
-    css+='.ftt-wp-header .ftt-brand-image{display:block;font-size:0;color:transparent;background:transparent center/contain no-repeat url("data:image/jpeg;base64,'+nav64+'");aspect-ratio:1600/551;height:auto;width:clamp(142px,15vw,190px)}\n'
-    css+='.ftt-wp-footer .ftt-footer-image{display:block;font-size:0;color:transparent;background:transparent center/contain no-repeat url("data:image/png;base64,'+footer64+'");aspect-ratio:1120/216;height:auto;width:min(100%,320px)}\n'
+    brand_assets=jread(src/'content/brand-assets.json')
+    nav64=brand_assets['wordmark']['base64']
+    footer64=brand_assets['wordmark']['base64']
+    css+='\n/* FTT optimized transparent WebP wordmark, shared by header and footer */\n'
+    css+='.ftt-wp-header .bs-brand{background:#10130f;border-radius:8px;padding:5px 8px}\n'
+    css+='.ftt-wp-header .ftt-brand-image{display:block;font-size:0;color:transparent;background:transparent center/contain no-repeat url("data:image/webp;base64,'+nav64+'");aspect-ratio:480/93;height:auto;width:clamp(142px,15vw,190px)}\n'
+    css+='.ftt-wp-footer .ftt-footer-image{display:block;font-size:0;color:transparent;background:transparent center/contain no-repeat url("data:image/webp;base64,'+footer64+'");aspect-ratio:480/93;height:auto;width:min(100%,320px)}\n'
     files={
       '.DS_Store':b'',
       'style.css':'/*\nTheme Name: Forex Trade Technology FSE\nDescription: Next.js source synchronized granular WordPress FSE theme (locked structure).\nVersion: 6.0.0\nRequires at least: 6.5\nRequires PHP: 8.1\nText Domain: forex-trade-technology-fse\n*/\n',
