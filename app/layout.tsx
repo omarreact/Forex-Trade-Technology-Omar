@@ -12,6 +12,7 @@ export const metadata:Metadata={
  title:{default:siteConfig.site.name,template:`%s | ${siteConfig.site.name}`},
  description:siteConfig.site.tagline,
  openGraph:{type:'website',siteName:siteConfig.site.name},
+ icons:{icon:[{url:'/FTT-site-icon.webp',type:'image/webp',sizes:'96x96'}],shortcut:'/FTT-site-icon.webp'},
  robots:{index:true,follow:true}
 };
 export const viewport:Viewport={width:'device-width',initialScale:1};
